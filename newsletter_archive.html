@@ -1,0 +1,437 @@
+<head><link rel="stylesheet" href="style.css"></head><style>@import url("images/css2");#header *{margin:0;padding:0;box-sizing:border-box;}#header{background-color:#0d1b2a;color:#ffffff;font-family:'Poppins',sans-serif;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.1);}#header .header-container{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto;padding:0 20px;height:80px;}#header .logo-link{display:flex;align-items:center;text-decoration:none;}#header .logo-link img{height:80px;width:auto;object-fit:contain;}#header nav{display:flex;align-items:center;}#header .nav-links{display:flex;list-style:none;gap:5px;align-items:center;}#header .nav-links li a{color:#ffffff;text-decoration:none;padding:10px 18px;font-size:15px;font-weight:500;transition:all 0.3s ease;border-radius:6px;display:block;}#header .nav-links li a:hover{background-color:rgba(255,255,255,0.15);color:#ffffff;}#header .nav-links li a:active{background-color:rgba(255,255,255,0.25);}#header .hamburger{display:none;flex-direction:column;cursor:pointer;gap:5px;padding:8px;}#header .hamburger span{width:28px;height:3px;background-color:#ffffff;border-radius:2px;transition:all 0.3s ease;}#header .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px,8px);}#header .hamburger.active span:nth-child(2){opacity:0;}#header .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(7px,-7px);}@media(max-width:1024px){#header .nav-links li a{padding:10px 14px;font-size:14px;}}@media(max-width:768px){#header .hamburger{display:flex;}#header nav{position:fixed;top:80px;left:0;width:100%;background-color:#0d1b2a;max-height:0;overflow:hidden;transition:max-height 0.3s ease;box-shadow:0 4px 6px rgba(0,0,0,0.1);}#header nav.active{max-height:500px;}#header .nav-links{flex-direction:column;width:100%;gap:0;padding:10px 0;}#header .nav-links li{width:100%;border-bottom:1px solid rgba(255,255,255,0.1);}#header .nav-links li:last-child{border-bottom:none;}#header .nav-links li a{padding:16px 20px;border-radius:0;font-size:15px;}#header .nav-links li a:hover{background-color:rgba(255,255,255,0.1);padding-left:30px;}}@media(max-width:480px){#header .header-container{padding:0 15px;}#header .logo-link img{height:60px;}#header .header-container{height:60px;}#header nav{top:60px;}}</style><header id="header" class=""><div class="header-container"><a href="" class="logo-link"><img src="images/692aa5475d44e.png" alt="Frome Diary Logo" class=""></a><div class="hamburger" id="hamburger"><span class=""></span><span class=""></span><span class=""></span></div><nav id="nav" class=""><ul class="nav-links"><li class=""><a class="" href="index.html">Home</a></li><li class=""><a class="" href="newsletter_archive.html">Newsletter Archive</a></li><li class=""><a class="" href="events_calendar.html">Events Calendar</a></li><li class=""><a class="" href="local_business_directory.html">Local Business Directory</a></li><li class=""><a class="" href="business_directory.html">Business Directory</a></li><li class=""><a class="" href="competitions___giveaways.html">Competitions &amp; Giveaways</a></li><li class=""><a class="" href="about___contact.html">About &amp; Contact</a></li><li class=""><a class="" href="advertise_with_us_.html">Advertise With Us.</a></li></ul></nav></div></header><script>const hamburger=document.getElementById('hamburger');const nav=document.getElementById('nav');hamburger.addEventListener('click',function(){hamburger.classList.toggle('active');nav.classList.toggle('active');});document.addEventListener('click',function(event){const isClickInsideNav=nav.contains(event.target);const isClickOnHamburger=hamburger.contains(event.target);if(!isClickInsideNav&&!isClickOnHamburger&&nav.classList.contains('active')){hamburger.classList.remove('active');nav.classList.remove('active');}});window.addEventListener('resize',function(){if(window.innerWidth>768&&nav.classList.contains('active')){hamburger.classList.remove('active');nav.classList.remove('active');}});</script>
+  
+  <!-- PAGE HEADER SECTION -->
+  <section class="newsletter-archive-page-header">
+    <div class="newsletter-archive-page-header-content">
+      <h1 class="">Newsletter Archive</h1>
+      <p class="">Browse past editions of Frome Diary</p>
+    </div>
+  </section>
+
+  <!-- FILTER/SEARCH BAR SECTION -->
+  <section class="newsletter-archive-filter-section">
+    <div class="newsletter-archive-filter-container">
+      <div class="newsletter-archive-search-box">
+        <input type="text" id="searchInput" placeholder="Search archives..." class="">
+      </div>
+      
+      <div class="newsletter-archive-filter-select">
+        <select id="yearFilter" class="" style="position: relative; padding-bottom: 12px;">
+          <option value="" class="">All Years</option>
+          <option value="2024" class="">2024</option>
+          <option value="2023" class="">2023</option>
+          <option value="2022" class="">2022</option>
+          <option value="2021" class="">2021</option>
+        </select>
+      </div>
+      
+      <div class="newsletter-archive-filter-select">
+        <select id="monthFilter" class="" style="position: relative; padding-bottom: 37px;">
+          <option value="" class="">All Months</option>
+          <option value="01" class="">January</option>
+          <option value="02" class="">February</option>
+          <option value="03" class="">March</option>
+          <option value="04" class="">April</option>
+          <option value="05" class="">May</option>
+          <option value="06" class="">June</option>
+          <option value="07" class="">July</option>
+          <option value="08" class="">August</option>
+          <option value="09" class="">September</option>
+          <option value="10" class="">October</option>
+          <option value="11" class="">November</option>
+          <option value="12" class="">December</option>
+        </select>
+      </div>
+      
+      <div class="newsletter-archive-filter-tags">
+        <button class="newsletter-archive-tag-btn" data-category="events" style="position: relative; padding-bottom: 8px;">Events</button>
+        <button class="newsletter-archive-tag-btn" data-category="news">News</button>
+        <button class="newsletter-archive-tag-btn" data-category="community">Community</button>
+        <button class="newsletter-archive-tag-btn" data-category="culture">Culture</button>
+      </div>
+      
+      <button class="newsletter-archive-apply-btn" id="applyFilters" data-original-padding-bottom="0" style="position: relative; padding-bottom: 37px;">Apply Filters</button>
+    </div>
+  </section>
+
+  <!-- ARCHIVE GRID SECTION -->
+  <section class="newsletter-archive-grid-section">
+    <div class="newsletter-archive-grid-container" id="archiveGrid">
+      <!-- Card 1 -->
+      <article class="newsletter-archive-card" data-year="2024" data-month="03" data-category="events community">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3d808cf1.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Mar 15, 2024</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #156: Spring Festival Preview</h3>
+          <p class="newsletter-archive-card-summary">Discover upcoming spring events, local artist spotlight, and community initiatives that are bringing Frome together this season.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">Events</span>
+            <span class="newsletter-archive-card-tag">Community</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="newsletter-archive-card" data-year="2024" data-month="03" data-category="news culture">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3db28fbc.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Mar 8, 2024</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #155: Cultural Heritage Month</h3>
+          <p class="newsletter-archive-card-summary">Celebrating Frome's rich cultural heritage with exclusive interviews, historical insights, and upcoming heritage walks.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">News</span>
+            <span class="newsletter-archive-card-tag">Culture</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="newsletter-archive-card" data-year="2024" data-month="03" data-category="community events">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3ddeb914.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Mar 1, 2024</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #154: March Market Specials</h3>
+          <p class="newsletter-archive-card-summary">Your guide to Frome's independent market, featuring new vendors, seasonal produce, and special offers from local businesses.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">Community</span>
+            <span class="newsletter-archive-card-tag">Events</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="newsletter-archive-card" data-year="2024" data-month="02" data-category="news">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3e112b0c.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Feb 23, 2024</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #153: Local Business Spotlight</h3>
+          <p class="newsletter-archive-card-summary">Meet the entrepreneurs shaping Frome's economy, plus updates on town development and sustainable business practices.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">News</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="newsletter-archive-card" data-year="2024" data-month="02" data-category="culture events">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3e3cdf4e.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Feb 16, 2024</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #152: Arts &amp; Theatre Preview</h3>
+          <p class="newsletter-archive-card-summary">A comprehensive guide to Frome's thriving arts scene, including theatre productions, gallery openings, and workshops.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">Culture</span>
+            <span class="newsletter-archive-card-tag">Events</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="newsletter-archive-card" data-year="2024" data-month="02" data-category="community">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3e6b39c3.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Feb 9, 2024</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #151: Community Champions</h3>
+          <p class="newsletter-archive-card-summary">Celebrating local volunteers and community leaders making a difference, plus opportunities to get involved in local projects.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">Community</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="newsletter-archive-card" data-year="2024" data-month="01" data-category="news events">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3e9a5c0a.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Jan 26, 2024</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #150: New Year, New Beginnings</h3>
+          <p class="newsletter-archive-card-summary">Starting 2024 strong with upcoming events, resolutions from local leaders, and exciting developments planned for Frome.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">News</span>
+            <span class="newsletter-archive-card-tag">Events</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="newsletter-archive-card" data-year="2023" data-month="12" data-category="culture community">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3eca2a6c.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Dec 19, 2023</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #149: Holiday Special Edition</h3>
+          <p class="newsletter-archive-card-summary">Our festive edition featuring holiday events, gift guides from local shops, and heartwarming community stories.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">Culture</span>
+            <span class="newsletter-archive-card-tag">Community</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+
+      <!-- Card 9 -->
+      <article class="newsletter-archive-card" data-year="2023" data-month="12" data-category="events">
+        <div class="newsletter-archive-card-image">
+          <img src="images/692ab3efb3790.png" alt="Newsletter Cover" class="">
+          <div class="newsletter-archive-date-badge">Dec 12, 2023</div>
+        </div>
+        <div class="newsletter-archive-card-content">
+          <h3 class="newsletter-archive-card-title">Issue #148: Winter Wonderland</h3>
+          <p class="newsletter-archive-card-summary">Everything you need to know about winter festivities, including the Christmas market, carol services, and family activities.</p>
+          <div class="newsletter-archive-card-tags">
+            <span class="newsletter-archive-card-tag">Events</span>
+          </div>
+          <a href="#" class="newsletter-archive-read-btn">Read Issue</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PAGINATION SECTION -->
+  <section class="newsletter-archive-pagination-section">
+    <div class="newsletter-archive-pagination-container">
+      <button class="newsletter-archive-page-btn" id="prevPage">Previous</button>
+      <button class="newsletter-archive-page-btn active" data-page="1">1</button>
+      <button class="newsletter-archive-page-btn" data-page="2">2</button>
+      <button class="newsletter-archive-page-btn" data-page="3">3</button>
+      <button class="newsletter-archive-page-btn" data-page="4">4</button>
+      <button class="newsletter-archive-page-btn" id="nextPage">Next</button>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER STATS SECTION -->
+  <section class="newsletter-archive-stats-section" style="position: relative; padding-bottom: 50px;">
+    <div class="newsletter-archive-stats-container">
+      <h2 class="newsletter-archive-stats-heading">Archive Highlights</h2>
+      <div class="newsletter-archive-stats-grid">
+        <div class="newsletter-archive-stat-item">
+          <div class="newsletter-archive-stat-number">156</div>
+          <div class="newsletter-archive-stat-label">Total Issues Published</div>
+        </div>
+        <div class="newsletter-archive-stat-item">
+          <div class="newsletter-archive-stat-number">4</div>
+          <div class="newsletter-archive-stat-label">Years of Publication</div>
+        </div>
+        <div class="newsletter-archive-stat-item">
+          <div class="newsletter-archive-stat-number">12</div>
+          <div class="newsletter-archive-stat-label">Topics Covered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE REMINDER SECTION -->
+  <section class="newsletter-archive-subscribe-section">
+    <div class="newsletter-archive-subscribe-container">
+      <h2 class="newsletter-archive-subscribe-heading">Stay Up to Date</h2>
+      <p class="newsletter-archive-subscribe-text">Subscribe to receive the latest edition every Tuesday</p>
+      <a href="#" class="newsletter-archive-subscribe-btn">Subscribe Now</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="newsletter-archive-footer">
+    <div class="newsletter-archive-footer-container">
+      <div class="newsletter-archive-footer-column">
+        <h3 class="">About</h3>
+        <ul class="">
+          <li class=""><a href="#" class="">Our Story</a></li>
+          <li class=""><a href="#" class="">Team</a></li>
+          <li class=""><a href="#" class="">Advertise</a></li>
+          <li class=""><a href="#" class="">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="newsletter-archive-footer-column">
+        <h3 class="">Resources</h3>
+        <ul class="">
+          <li class=""><a href="#" class="">Archive</a></li>
+          <li class=""><a href="#" class="">Events Calendar</a></li>
+          <li class=""><a href="#" class="">Local Directory</a></li>
+          <li class=""><a href="#" class="">Submissions</a></li>
+        </ul>
+      </div>
+      <div class="newsletter-archive-footer-column">
+        <h3 class="">Legal</h3>
+        <ul class="">
+          <li class=""><a href="#" class="">Privacy Policy</a></li>
+          <li class=""><a href="#" class="">Terms of Service</a></li>
+          <li class=""><a href="#" class="">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div class="newsletter-archive-footer-column">
+        <h3 class="">Connect</h3>
+        <ul class="">
+          <li class=""><a href="#" class="">Facebook</a></li>
+          <li class=""><a href="#" class="">Twitter</a></li>
+          <li class=""><a href="#" class="">Instagram</a></li>
+          <li class=""><a href="#" class="">LinkedIn</a></li>
+        </ul>
+        <div class="newsletter-archive-footer-social">
+          <a href="#" aria-label="Facebook" class="">f</a>
+          <a href="#" aria-label="Twitter" class="">t</a>
+          <a href="#" aria-label="Instagram" class="">i</a>
+        </div>
+      </div>
+    </div>
+    <div class="newsletter-archive-footer-bottom">
+      <p class="">© 2024 Frome Diary. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+<div id="image-context-menu" class="image-context-menu editor-tool" contenteditable="false" data-target-element="true" style="position: fixed; left: 1350px; top: 361px; background: rgb(255, 255, 255); border: 1px solid rgb(221, 221, 221); border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 12px; z-index: 999999; min-width: 200px; padding: 8px 0px; font-family: Inter, sans-serif; font-size: 14px; pointer-events: auto; user-select: none;" data-cleanup-attached="true"><div class="context-menu-item editor-tool" data-action="addSection" contenteditable="false" style="padding: 10px 20px; cursor: pointer; transition: background 0.2s; user-select: none; color: rgb(51, 51, 51); pointer-events: auto; background: transparent;">✚ Add New Section</div><div class="editor-tool" style="height: 1px; background: rgb(224, 224, 224); margin: 8px 0px;"></div><div class="context-menu-item editor-tool" data-action="duplicate" contenteditable="false" style="padding: 10px 20px; cursor: pointer; transition: background 0.2s; user-select: none; color: rgb(51, 51, 51); pointer-events: auto;">� Duplicate Section</div><div class="context-menu-item editor-tool" data-action="delete" contenteditable="false" style="padding: 10px 20px; cursor: pointer; transition: background 0.2s; user-select: none; color: rgb(220, 53, 69); pointer-events: auto;">✖ Delete Section</div></div>
+
+<script>
+const hamburger=document.getElementById('hamburger');const nav=document.getElementById('nav');hamburger.addEventListener('click',function(){hamburger.classList.toggle('active');nav.classList.toggle('active');});document.addEventListener('click',function(event){const isClickInsideNav=nav.contains(event.target);const isClickOnHamburger=hamburger.contains(event.target);if(!isClickInsideNav&&!isClickOnHamburger&&nav.classList.contains('active')){hamburger.classList.remove('active');nav.classList.remove('active');}});window.addEventListener('resize',function(){if(window.innerWidth>768&&nav.classList.contains('active')){hamburger.classList.remove('active');nav.classList.remove('active');}});
+const hamburger=document.getElementById('hamburger');const nav=document.getElementById('nav');hamburger.addEventListener('click',function(){hamburger.classList.toggle('active');nav.classList.toggle('active');});document.addEventListener('click',function(event){const isClickInsideNav=nav.contains(event.target);const isClickOnHamburger=hamburger.contains(event.target);if(!isClickInsideNav&&!isClickOnHamburger&&nav.classList.contains('active')){hamburger.classList.remove('active');nav.classList.remove('active');}});window.addEventListener('resize',function(){if(window.innerWidth>768&&nav.classList.contains('active')){hamburger.classList.remove('active');nav.classList.remove('active');}});
+// Filter functionality
+const tagButtons = document.querySelectorAll('.newsletter-archive-tag-btn');
+const applyButton = document.getElementById('applyFilters');
+const searchInput = document.getElementById('searchInput');
+const yearFilter = document.getElementById('yearFilter');
+const monthFilter = document.getElementById('monthFilter');
+const archiveCards = document.querySelectorAll('.newsletter-archive-card');
+const paginationButtons = document.querySelectorAll('.newsletter-archive-page-btn[data-page]');
+const prevButton = document.getElementById('prevPage');
+const nextButton = document.getElementById('nextPage');
+let selectedCategories = [];
+// Tag button toggle
+tagButtons.forEach(button => {
+button.addEventListener('click', () => {
+button.classList.toggle('active');
+const category = button.getAttribute('data-category');
+if (button.classList.contains('active')) {
+if (!selectedCategories.includes(category)) {
+selectedCategories.push(category);
+}
+} else {
+selectedCategories = selectedCategories.filter(cat => cat !== category);
+}
+});
+});
+// Apply filters function
+function applyFilters() {
+const searchTerm = searchInput.value.toLowerCase();
+const selectedYear = yearFilter.value;
+const selectedMonth = monthFilter.value;
+archiveCards.forEach(card => {
+const cardText = card.textContent.toLowerCase();
+const cardYear = card.getAttribute('data-year');
+const cardMonth = card.getAttribute('data-month');
+const cardCategories = card.getAttribute('data-category').split(' ');
+let showCard = true;
+// Search filter
+if (searchTerm && !cardText.includes(searchTerm)) {
+showCard = false;
+}
+// Year filter
+if (selectedYear && cardYear !== selectedYear) {
+showCard = false;
+}
+// Month filter
+if (selectedMonth && cardMonth !== selectedMonth) {
+showCard = false;
+}
+// Category filter
+if (selectedCategories.length > 0) {
+const hasCategory = selectedCategories.some(cat => cardCategories.includes(cat));
+if (!hasCategory) {
+showCard = false;
+}
+}
+card.style.display = showCard ? 'flex' : 'none';
+});
+}
+// Apply filters on button click
+applyButton.addEventListener('click', applyFilters);
+// Apply filters on enter key in search
+searchInput.addEventListener('keyup', (e) => {
+if (e.key === 'Enter') {
+applyFilters();
+}
+});
+// Pagination functionality
+let currentPage = 1;
+paginationButtons.forEach(button => {
+button.addEventListener('click', () => {
+paginationButtons.forEach(btn => btn.classList.remove('active'));
+button.classList.add('active');
+currentPage = parseInt(button.getAttribute('data-page'));
+// Scroll to top of archive grid
+document.querySelector('.newsletter-archive-grid-section').scrollIntoView({
+behavior: 'smooth'
+});
+});
+});
+prevButton.addEventListener('click', () => {
+if (currentPage > 1) {
+currentPage--;
+paginationButtons.forEach(btn => {
+btn.classList.remove('active');
+if (parseInt(btn.getAttribute('data-page')) === currentPage) {
+btn.classList.add('active');
+}
+});
+document.querySelector('.newsletter-archive-grid-section').scrollIntoView({
+behavior: 'smooth'
+});
+}
+});
+nextButton.addEventListener('click', () => {
+if (currentPage < paginationButtons.length) {
+currentPage++;
+paginationButtons.forEach(btn => {
+btn.classList.remove('active');
+if (parseInt(btn.getAttribute('data-page')) === currentPage) {
+btn.classList.add('active');
+}
+});
+document.querySelector('.newsletter-archive-grid-section').scrollIntoView({
+behavior: 'smooth'
+});
+}
+});
+// Smooth scroll for read buttons
+const readButtons = document.querySelectorAll('.newsletter-archive-read-btn');
+readButtons.forEach(button => {
+button.addEventListener('click', (e) => {
+e.preventDefault();
+// Add your read issue logic here
+console.log('Read button clicked');
+});
+});
+// Subscribe button
+const subscribeBtn = document.querySelector('.newsletter-archive-subscribe-btn');
+if (subscribeBtn) {
+subscribeBtn.addEventListener('click', (e) => {
+e.preventDefault();
+// Add your subscribe logic here
+console.log('Subscribe button clicked');
+});
+}
+
+
+
+</script>
